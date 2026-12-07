@@ -1,0 +1,48 @@
+
+.results-dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: 90dvh;
+  margin: auto;
+  overflow: auto;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 60%);
+  border-radius: 1.75rem;
+  color: #18181b;
+  background: transparent;
+  box-shadow: 0 24px 80px rgb(15 23 42 / 16%);
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
+}
+
+.results-dialog::backdrop {
+  background: rgb(15 23 42 / 35%);
+  backdrop-filter: blur(10px);
+}
+
+.results-dialog[open] {
+  animation: dialog-enter 220ms ease-out;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .results-dialog {
+    border-radius: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results-dialog[open] {
+    animation: none;
+  }
+}
